@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Baton</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- HOME -->
+  <div id="screen-home" class="screen active">
+    <div class="header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 36 18" fill="none">
+            <circle cx="8" cy="9" r="7" fill="white" opacity="0.3"/>
+            <rect x="8" y="7" width="20" height="4" rx="2" fill="white"/>
+            <circle cx="28" cy="9" r="7" fill="white"/>
+            <circle cx="28" cy="9" r="3" fill="#7c6ef5"/>
+          </svg>
+        </div>
+        <span class="logo-name">Baton</span>
+      </div>
+      <span class="logo-tag">pass context forward</span>
+    </div>
+
+    <div class="home-body">
+      <div id="platform-pill" class="platform-pill">
+        <span class="pill-dot"></span>
+        <span id="platform-label">Detecting...</span>
+      </div>
+
+      <div class="stat-block">
+        <div id="msg-count" class="stat-num">—</div>
+        <div class="stat-label">messages found</div>
+      </div>
+
+      <div id="error-box" class="error-box hidden">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="error-text"></span>
+      </div>
+
+      <button id="btn-extract" class="btn-main" disabled>
+        <span id="btn-label">
+          <svg width="15" height="15" viewBox="0 0 36 18" fill="none">
+            <circle cx="7" cy="9" r="6" fill="white" opacity="0.5"/>
+            <rect x="7" y="7.5" width="22" height="3" rx="1.5" fill="white"/>
+            <circle cx="29" cy="9" r="6" fill="white"/>
+            <circle cx="29" cy="9" r="2.5" fill="#7c6ef5"/>
+          </svg>
+          Pass the Baton
+        </span>
+        <span id="btn-spinner" class="hidden">
+          <span class="spinner"></span> Extracting...
+        </span>
+      </button>
+
+      <p class="sub-hint">Claude · ChatGPT · Gemini</p>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="screen-result" class="screen">
+    <div class="result-header">
+      <button id="btn-back" class="btn-back">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        Back
+      </button>
+      <div class="result-meta">
+        <span id="result-platform" class="badge">—</span>
+        <span id="result-count" class="result-count">—</span>
+      </div>
+    </div>
+
+    <div id="preview-list" class="preview-list"></div>
+
+    <div class="copy-section">
+      <p class="copy-label">Copy · paste into any AI · continue ↓</p>
+      <button id="btn-copy" class="btn-copy-main">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span id="copy-label-text">Copy Context</span>
+      </button>
+      <div class="target-row">
+        <span class="target-label">Paste into:</span>
+        <span class="target-chip">ChatGPT</span>
+        <span class="target-chip">Gemini</span>
+        <span class="target-chip">Grok</span>
+        <span class="target-chip">Any AI</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
